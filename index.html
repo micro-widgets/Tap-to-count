@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap to Count! - Toddler Math Game</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Fun pop animation for tapping items */
+        .pop-animation {
+            animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body class="bg-amber-50 font-sans min-h-screen flex flex-col justify-between overflow-x-hidden select-none">
+
+    <!-- Top Scoreboard Bar -->
+    <header class="p-4 flex justify-between items-center max-w-4xl w-full mx-auto">
+        <!-- Target Number Display -->
+        <div class="bg-white px-6 py-2 rounded-2xl shadow-sm border-4 border-amber-200 flex items-center gap-3">
+            <span class="text-xl font-bold text-slate-500">Target:</span>
+            <span id="target-number-display" class="text-4xl font-black text-amber-500">3</span>
+        </div>
+
+        <!-- Star Rewards Collected -->
+        <div class="bg-white px-6 py-2 rounded-2xl shadow-sm border-4 border-amber-200 flex items-center gap-2">
+            <i class="fa-solid fa-star text-yellow-400 text-2xl animate-pulse"></i>
+            <span id="stars-count" class="text-2xl font-black text-slate-700">0</span>
+        </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="flex-1 flex flex-col items-center justify-center max-w-4xl w-full mx-auto px-4">
+        <!-- Task Prompt Voice Banner -->
+        <h2 id="instruction-text" class="text-2xl md:text-3xl font-black text-slate-700 text-center mb-6 tracking-wide drop-shadow-sm">
+            Tap 3 apples!
+        </h2>
+
+        <!-- Interactive Grid Area -->
+        <div id="item-grid" class="flex flex-wrap items-center justify-center gap-6 md:gap-10 min-h-[250px] w-full max-w-2xl bg-white/60 rounded-3xl p-8 border-4 border-dashed border-amber-200/60">
+            <!-- Dynamic interactive items generate here -->
+        </div>
+    </main>
+
+    <!-- Bottom Navigation Controls -->
+    <footer class="p-6 flex justify-center max-w-4xl w-full mx-auto">
+        <button onclick="generateNewLevel()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black text-2xl px-10 py-4 rounded-3xl shadow-lg border-b-8 border-emerald-700 active:border-b-0 active:translate-y-2 transition-all flex items-center gap-3">
+            <i class="fa-solid fa-rotate-right"></i> NEXT GAME
+        </button>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
